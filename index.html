@@ -12,7 +12,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&family=Sofia+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"./js/three/three.module.min.js","three/addons/":"./js/three/addons/"}}</script>
+<link rel="modulepreload" href="js/three/three.module.min.js">
 <style>
 :root{
   color-scheme:light;
@@ -105,6 +106,26 @@ sup u{font-size:0;text-decoration:none}
 }
 @media(max-height:520px){.has3d .dock{position:relative;top:0}}
 .stage.is3d .flat{display:none}
+/* loading: a needle sews a stitch until the 3D model is ready. The drawn pants never show.
+   .still (set below the stage when a device can't do 3D, the 3D fails, or after 20 s) shows a picture of the 3D pants instead */
+.stage:not(.is3d) .flat,.stage:not(.is3d) #handles,.stage:not(.is3d) #strings,.stage:not(.is3d) #tape{visibility:hidden}
+.stage .sewing{position:absolute;left:8%;right:8%;top:38%;pointer-events:none;opacity:0;animation:sewshow .3s .3s both}
+.stage .still-img{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.stage.still .still-img{display:block}
+.stage.still .sewing{display:none}
+.stage .sewing svg{position:static;width:100%;height:auto}
+.stage .sewing p{margin:4px 0 0;text-align:center;color:#fff;font-size:15px;font-weight:600;opacity:.85}
+.stage.is3d .sewing{display:none}
+@keyframes sewshow{from{opacity:0}to{opacity:1}}
+.sew-mask{transform-box:fill-box;transform-origin:left center;animation:sewrun 1.6s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes sewrun{0%{transform:scaleX(0)}85%,100%{transform:scaleX(1)}}
+.sew-needle{animation:sewgo 1.6s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes sewgo{0%{transform:translate(40px,60px)}85%,100%{transform:translate(360px,60px)}}
+.sew-bob{animation:sewbob .2s ease-in-out infinite alternate}
+@keyframes sewbob{from{transform:translateY(-6px)}to{transform:translateY(5px)}}
+body.has3d canvas.gl{animation:glin .5s ease both}
+@keyframes glin{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.sew-mask,.sew-needle,.sew-bob{animation:none}.sew-needle{transform:translate(360px,60px)}body.has3d canvas.gl{animation:none}}
 .stage.is3d{cursor:grab;touch-action:pan-y}.stage.is3d.spin{cursor:grabbing}
 .spinhint{display:none;position:absolute;left:43%;bottom:-1.5%;transform:translateX(-50%);font-weight:600;font-size:15px;color:#e6ebff;white-space:nowrap;pointer-events:none}
 .stage.is3d .spinhint{display:block}
@@ -112,7 +133,7 @@ sup u{font-size:0;text-decoration:none}
 .stage[data-g=pants] [data-g=pants],.stage[data-g=jacket] [data-g=jacket],.stage[data-g=shirt] [data-g=shirt],.stage[data-g=tee] [data-g=tee]{display:block}
 .pick,.made{border:0;margin:0;padding:0}
 .pick{display:none;position:absolute;left:43%;top:calc(100% + 14px);transform:translateX(-50%);z-index:2}
-.stage.is3d .pick{display:flex;gap:6px}
+.stage.is3d .pick{display:flex;gap:6px}.pick button{white-space:nowrap}
 @media(max-width:860px){.hero-grid{padding-bottom:96px!important}}
 .pick button,.made button{min-height:44px;padding:6px 16px;border:0;border-radius:8px;background:#ffffff24;color:#fff;font-weight:700;font-size:16px;transition:background .2s,color .2s}
 .pick button:hover,.made button:hover{background:#ffffff42}
@@ -360,6 +381,25 @@ footer nav{display:flex!important;flex-wrap:wrap;gap:4px 26px;flex-basis:100%}fo
           <g id="needle" class="flat" fill="url(#steel)"><path d="M0 0c24-5 78-6 92-4 5 1 5 7 0 8C78 6 24 5 0 0z"/><path d="M80-1.500h9v3h-9z" fill="#1f3fae"/></g>
           <g id="handles"></g>
         </svg>
+        <div class="sewing" aria-hidden="true">
+          <svg viewBox="0 0 400 110">
+            <defs><mask id="sewn" maskUnits="userSpaceOnUse"><rect class="sew-mask" x="40" y="30" width="320" height="50" fill="#fff"/></mask></defs>
+            <path d="M40 60H360" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="3" stroke-dasharray="14 10" stroke-linecap="round"/>
+            <path d="M40 60H360" fill="none" stroke="#f0344a" stroke-width="5" stroke-dasharray="14 10" stroke-linecap="round" mask="url(#sewn)"/>
+            <g class="sew-needle"><g class="sew-bob"><g transform="rotate(-10)">
+              <path d="M-60 1c-12 2-20 9-34 4" fill="none" stroke="#f0344a" stroke-width="3" stroke-linecap="round"/>
+              <g transform="translate(26 0) scale(-1 1)" fill="url(#steel)"><path d="M0 0c24-5 78-6 92-4 5 1 5 7 0 8C78 6 24 5 0 0z" transform="translate(0 -2)"/><path d="M80-1.500h9v3h-9z" fill="#1f3fae" transform="translate(0 -2)"/></g>
+            </g></g></g>
+          </svg>
+          <p>Sewing your 3D preview…</p>
+        </div>
+        <img class="still-img" src="img/pants-3d.webp" alt="" width="974" height="1118" loading="lazy" decoding="async">
+        <noscript><style>.stage .still-img{display:block}.stage .sewing{display:none}</style></noscript>
+        <script>{ /* show the picture instead of sewing forever: no 3D on this device, or nothing after 20 s */
+          const st=document.getElementById('stage'), still=()=>{ if(!st.classList.contains('is3d')) st.classList.add('still') };
+          let gl=false; try{ const c=document.createElement('canvas'); gl=!!(c.getContext('webgl2')||c.getContext('webgl')) }catch(e){}
+          if(!gl||!(HTMLScriptElement.supports&&HTMLScriptElement.supports('importmap'))) still();
+          setTimeout(still,20000); window.FIT_STILL=still; }</script>
         <div class="pick" role="group" aria-label="Choose what to alter"><button type="button" data-garment="pants" aria-pressed="true">Pants</button><button type="button" data-garment="jacket" aria-pressed="false">Jacket or coat</button><button type="button" data-garment="shirt" aria-pressed="false">Shirt</button><button type="button" data-garment="tee" aria-pressed="false">T-shirt</button></div>
         <button class="tag" data-g="jacket" id="jzipTag" style="top:4.500%" data-s="jzip">New zipper<small>From $44.99</small></button>
         <button class="tag" data-g="jacket" id="jbodyTag" style="top:21%" data-s="jbody">Take it in<small>From $74.99</small></button>
@@ -761,8 +801,8 @@ const zo=new ResizeObserver(askZip); zo.observe(zc);
 zip();
 }
 </script>
-<script type="module">
-/* ---------- 3D pants. If this can't load, the drawn pants stay in place. ---------- */
+<script type="module" onerror="window.FIT_STILL&&FIT_STILL()">
+/* ---------- 3D pants. If this can't load, a picture of them shows instead (see .still). ---------- */
 import * as THREE from 'three';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
@@ -1240,9 +1280,9 @@ function frame(t){
 }
 const ro3=new ResizeObserver(size); ro3.observe(hero); ro3.observe(stage);
 addEventListener('resize',size);
-cv.addEventListener('webglcontextlost',()=>{renderer.setAnimationLoop(null);cv.remove();stage.classList.remove('is3d');document.body.classList.remove('has3d');F.attach(null)});
+cv.addEventListener('webglcontextlost',()=>{renderer.setAnimationLoop(null);cv.remove();stage.classList.remove('is3d');document.body.classList.remove('has3d');F.attach(null);stage.classList.add('still')});
 await document.fonts?.ready;
-document.body.classList.add('has3d'); size(); rebuild(); stage.classList.add('is3d'); F.toJob(); P.rotation.x=.09;
+document.body.classList.add('has3d'); size(); rebuild(); stage.classList.remove('still'); stage.classList.add('is3d'); F.toJob(); P.rotation.x=.09;
 F.attach(()=>{dirty=true;for(const [k] of F.HANDLES)F.H[k].setAttribute('aria-valuenow',Math.round(now[k]*100))});
 renderer.setAnimationLoop(frame);
 </script>
