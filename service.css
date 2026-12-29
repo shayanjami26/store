@@ -28,7 +28,9 @@ a{color:var(--blue);font-weight:700;text-underline-offset:4px}
 .prices td small{font:600 15px/1 var(--body);color:var(--soft)}
 .prices sup{font-size:.5em;line-height:0;vertical-align:baseline;position:relative;top:-.72em;margin-left:.08em}
 .prices sup u{font-size:0;text-decoration:none}
-.prices td.ask{color:var(--red)}
+.prices td.ask{color:var(--blue)}
+td.ask{white-space:nowrap}
+td.ask span{display:inline-block;padding:7px 12px;font-family:var(--body);border:1.5px solid currentColor;border-radius:999px;font-size:15px;font-weight:700;line-height:1}
 .prices p{margin-top:16px;color:var(--soft);font-size:16px}
 .text p{margin-top:12px;max-width:34em}
 .text h2+p{margin-top:14px}
