@@ -15,7 +15,13 @@ a{color:var(--blue);font-weight:700;text-underline-offset:4px}
 .top{background:var(--blue);color:#fff;overflow:clip}
 .top :focus-visible,.foot :focus-visible{outline-color:#fff}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:24px}
-.brand{font:800 27px/.95 var(--head);color:#fff;text-decoration:none}
+.brand{display:flex;align-items:flex-start;gap:1px;font:800 27px/.95 var(--head);color:#fff;text-decoration:none}
+.brand svg{flex:none}
+/* laid out like the shop sign: EXPERTS on top with the half leaf against its E, then TAILORING & ALTERATIONS, all capitals */
+.brand .word{display:flex;flex-direction:column;align-items:center;gap:2px;text-transform:uppercase;line-height:.88;letter-spacing:.01em}
+.brand .l1{display:flex;align-items:flex-start;gap:1px;font-size:.8em}
+.brand .l1 svg{width:.36em;height:.78em;margin-top:.01em}
+.brand .l2{white-space:nowrap}
 .tel{background:#fff;color:var(--blue-deep);padding:11px 16px;border-radius:8px;text-decoration:none;white-space:nowrap}
 .lead-in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:30px;align-items:center;padding-block:clamp(20px,4vw,56px) clamp(36px,5vw,72px)}
 .lead-in p{max-width:31em;margin-top:22px;font-size:clamp(18px,1.5vw,21px);color:#e6ebff}
@@ -40,4 +46,4 @@ td.ask span{display:inline-block;padding:7px 12px;font-family:var(--body);border
 .foot .find{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 60px;margin-top:20px}
 .foot nav{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:44px;padding-top:18px;border-top:1px solid #ffffff3d}
 .foot nav a{padding:9px 0}
-@media(max-width:760px){.lead-in,.body,.foot .find{grid-template-columns:minmax(0,1fr)}.pic{height:340px}.brand{font-size:22px}.tel{font-size:15px;padding:11px 13px}}
+@media(max-width:760px){.lead-in,.body,.foot .find{grid-template-columns:minmax(0,1fr)}.pic{height:340px}.brand{font-size:21px}.tel{font-size:15px;padding:11px 13px}}

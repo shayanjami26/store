@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Experts Tailoring &amp; Alterations | East York Town Centre</title>
-<meta name="description" content="Pants hemmed, waists taken in, zippers changed, leather and drapes repaired. Inside East York Town Centre, 45 Overlea Blvd. Call (416) 759-8368.">
+<meta name="description" content="Pants hemmed, waists taken in, zippers changed, leather, drapes and pillow cases. Inside East York Town Centre, 45 Overlea Blvd. Call (416) 759-8368.">
 <meta name="robots" content="noindex"><!-- demo: remove when the real site goes live -->
-<meta property="og:title" content="Experts Tailoring &amp; Alterations, East York Town Centre"><meta property="og:description" content="Pants hemmed from $14.99. Zippers, waists, sleeves, leather and drapes too."><meta property="og:type" content="website">
+<meta property="og:title" content="Experts Tailoring &amp; Alterations, East York Town Centre"><meta property="og:description" content="Pants hemmed from $14.99. Zippers, waists, sleeves, leather, drapes and pillow cases too."><meta property="og:type" content="website">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "@id": "#shop", "name": "Experts Tailoring & Alterations", "description": "Clothing alterations and repairs inside East York Town Centre.", "telephone": "+1-416-759-8368", "priceRange": "$", "address": {"@type": "PostalAddress", "streetAddress": "45 Overlea Blvd", "addressLocality": "East York", "addressRegion": "ON", "postalCode": "M4H 1C3", "addressCountry": "CA"}, "hasMap": "https://www.google.com/maps/search/?api=1&query=Experts+Tailoring+%26+Alteration+45+Overlea+Blvd+East+York", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "11:00", "closes": "19:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "11:00", "closes": "18:00"}], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Pants hemmed"}, "priceSpecification": {"@type": "PriceSpecification", "minPrice": 14.99, "priceCurrency": "CAD"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Jeans hemmed, original hem"}, "priceSpecification": {"@type": "PriceSpecification", "minPrice": 24.99, "priceCurrency": "CAD"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Pants waist taken in or let out"}, "priceSpecification": {"@type": "PriceSpecification", "minPrice": 14.99, "priceCurrency": "CAD"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Pants narrowed"}, "priceSpecification": {"@type": "PriceSpecification", "minPrice": 19.99, "priceCurrency": "CAD"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Jacket or coat sleeves shortened"}, "priceSpecification": {"@type": "PriceSpecification", "minPrice": 44.99, "priceCurrency": "CAD"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Jacket or coat taken in"}, "priceSpecification": {"@type": "PriceSpecification", "minPrice": 74.99, "priceCurrency": "CAD"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Coat hemmed"}, "priceSpecification": {"@type": "PriceSpecification", "minPrice": 74.99, "priceCurrency": "CAD"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Dress shirt taken in"}, "priceSpecification": {"@type": "PriceSpecification", "minPrice": 24.99, "priceCurrency": "CAD"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Dress shirt sleeves shortened"}, "priceSpecification": {"@type": "PriceSpecification", "minPrice": 19.99, "priceCurrency": "CAD"}}]}</script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f3fae'/%3E%3Cpath d='M9 6h14l2 20h-7l-2-12-2 12H7z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&family=Sofia+Sans:wght@400;600;700&display=swap" rel="stylesheet">
@@ -45,8 +45,13 @@ h2{font-size:clamp(46px,6.4vw,92px)}
 .hero{position:relative;background:var(--blue);color:#fff;overflow:clip}
 .hero :focus-visible,.visit :focus-visible{outline-color:#fff}
 header{display:flex;align-items:center;gap:28px;padding-block:20px;position:relative;z-index:3}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 27px/.86 var(--head);margin-right:auto}
-.brand svg{width:26px;height:28px;flex:none}
+.brand{display:flex;align-items:flex-start;gap:1px;text-decoration:none;font:800 27px/.86 var(--head);margin-right:auto}
+.brand svg{flex:none}
+/* laid out like the shop sign: EXPERTS on top with the half leaf against its E, then TAILORING & ALTERATIONS, all capitals */
+.brand .word{display:flex;flex-direction:column;align-items:center;gap:2px;text-transform:uppercase;line-height:.88;letter-spacing:.01em}
+.brand .l1{display:flex;align-items:flex-start;gap:1px;font-size:.8em}
+.brand .l1 svg{width:.36em;height:.78em;margin-top:.01em}
+.brand .l2{white-space:nowrap}
 nav{display:flex;gap:26px}
 nav a{text-decoration:none;font-weight:600;padding:10px 0}
 nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
@@ -315,7 +320,7 @@ footer nav{display:flex!important;flex-wrap:wrap;gap:4px 26px;flex-basis:100%}fo
 }
 @media(max-width:560px){
   header .tel{padding:11px 13px;font-size:15px}
-  .brand{font-size:22px}.brand svg{width:20px}
+  .brand{font-size:21px}
   .inside dl{gap:16px 18px}
   .care li{grid-template-columns:44px minmax(0,1fr);column-gap:16px}.care svg{width:44px;height:44px}.care h3{font-size:27px}
   .inside dd{font-size:15px;line-height:1.35}
@@ -342,8 +347,7 @@ footer nav{display:flex!important;flex-wrap:wrap;gap:4px 26px;flex-basis:100%}fo
   <div class="wrap">
     <header>
       <a class="brand" href="#top" aria-label="Experts Tailoring and Alterations, top of page">
-        <svg viewBox="0 0 26 28" aria-hidden="true"><path fill="#fff" d="M13 0l3 5.600 3-1.600-1.400 8 4.400-4.600.8 2.600 3.200-.6-1.500 4.600 1.500 1.200-7.300 5.300.9 2.500-5.700-1 .3 6h-2.400l.3-6-5.700 1 .9-2.500L0 15.200 1.500 14 0 9.400l3.200.6.8-2.600L8.400 12 7 4l3 1.600z"/></svg>
-        <span>Experts Tailoring<br>&amp; Alterations</span>
+        <span class="word"><span class="l1"><svg class="leaf" viewBox="0 0 13 28" aria-hidden="true"><path fill="#e0242f" d="M13 0l3 5.600 3-1.600-1.400 8 4.400-4.600.8 2.600 3.200-.6-1.500 4.600 1.500 1.200-7.300 5.300.9 2.500-5.700-1 .3 6h-2.400l.3-6-5.700 1 .9-2.500L0 15.200 1.500 14 0 9.400l3.200.6.8-2.600L8.400 12 7 4l3 1.600z"/></svg>Experts</span><span class="l2">Tailoring &amp; Alterations</span></span>
       </a>
       <nav aria-label="Main">
         <a href="#prices">Prices</a><a href="#repairs">Repairs</a><a href="#reviews">Reviews</a><a href="#visit">Hours and location</a>
@@ -468,6 +472,7 @@ footer nav{display:flex!important;flex-wrap:wrap;gap:4px 26px;flex-basis:100%}fo
         <div><dt>Linings</dt><dd>Linings of all kinds, taken out and replaced.</dd></div>
         <div><dt><a href="leather-jacket-repair.html">Leather and suede</a></dt><dd>All types of repairs, plus shortened sleeves.</dd></div>
         <div><dt><a href="drapes-and-curtains.html">Drapes and curtains</a></dt><dd>All types of repairs and alterations.</dd></div>
+        <div><dt><a href="drapes-and-curtains.html#pillows">Pillow cases</a></dt><dd>Sewn and repaired. Free quote.</dd></div>
       </dl>
     </div>
     <canvas id="zipper" aria-hidden="true"></canvas>
@@ -538,7 +543,8 @@ const GROUPS=[
   ['Pants',[['hem','Pants hemmed',14.99],['cuffs','Pants hemmed with cuffs',null],['orig','Jeans hemmed, original hem',24.99],['zip','Pants zipper changed',null],['waist','Pants waist in or out',14.99],['narrow','Pants narrowed',19.99]]],
   ['Jackets and coats',[['jsleeve','Jacket or coat sleeves shortened',44.99],['jzip','Jacket or coat zipper changed',null],['jbody','Jacket or coat taken in',74.99],['coat','Coat hemmed',74.99]]],
   ['Leather jackets',[['lsleeve','Leather jacket sleeves shortened',null],['lzip','Leather jacket zipper changed',null],['lbody','Leather jacket taken in',null]]],
-  ['Shirts and T-shirts',[['sbody','Dress shirt taken in',24.99],['ssleeve','Dress shirt sleeves shortened',19.99],['tsleeve','T-shirt sleeves fitted',null],['tbody','T-shirt taken in',null]]]
+  ['Shirts and T-shirts',[['sbody','Dress shirt taken in',24.99],['ssleeve','Dress shirt sleeves shortened',19.99],['tsleeve','T-shirt sleeves fitted',null],['tbody','T-shirt taken in',null]]],
+  ['Home sewing',[['curtain','Curtains shortened',null],['drape','Drapes altered or repaired',null],['pillow','Pillow cases',null]]]
 ];
 const ALL=GROUPS.flatMap(g=>g[1]), picks=new Set();
 const money=n=>'$'+(Number.isInteger(n)?n:n.toFixed(2));
